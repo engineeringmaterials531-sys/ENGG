@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujjwal Hansda Official | 50+ Electrical Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-neon: #00f2ff;
+            --secondary-neon: #7000ff;
+            --bg-dark: #0a0b10;
+            --card-bg: rgba(20, 22, 30, 0.7);
+            --text-main: #e0e0e0;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #1a1b26 0%, #0a0b10 100%);
+        }
+        
+        #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.5; }
+
+        /* 6. Progress Bar */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+            background: linear-gradient(to right, var(--primary-neon), var(--secondary-neon)); 
+            z-index: 1000;
+            box-shadow: 0 0 15px var(--primary-neon);
+        }
+
+        header { 
+            padding: 4rem 1rem; 
+            text-align: center; 
+            background: linear-gradient(180deg, rgba(0,242,255,0.05) 0%, transparent 100%); 
+        }
+
+        .logo { 
+            font-size: 2.5rem; 
+            font-weight: 900; 
+            color: var(--primary-neon); 
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+            letter-spacing: 2px;
+            animation: titlePulse 3s infinite ease-in-out;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.02); filter: brightness(1.3); }
+        }
+        
+        .typing-container { min-height: 1.5rem; margin-top: 15px; font-weight: 500; color: #888; letter-spacing: 1px; }
+        .cursor { border-right: 2px solid var(--primary-neon); animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        .lang-container { margin-top: 20px; }
+        .lang-selector {
+            background: rgba(26, 27, 38, 0.8); color: var(--primary-neon); border: 1px solid var(--primary-neon);
+            padding: 10px 20px; border-radius: 25px; cursor: pointer; outline: none; font-weight: bold;
+            backdrop-filter: blur(5px); transition: var(--transition);
+        }
+        .lang-selector:hover { box-shadow: 0 0 15px var(--primary-neon); }
+
+        .controls { max-width: 1100px; margin: 0 auto 2rem; padding: 0 1rem; }
+        .search-box {
+            width: 100%; padding: 18px 30px; background: var(--card-bg); border: 1px solid #333;
+            border-radius: 50px; color: white; font-size: 1rem; outline: none; 
+            transition: var(--transition); backdrop-filter: blur(10px);
+        }
+        .search-box:focus { border-color: var(--primary-neon); box-shadow: 0 0 20px rgba(0, 242, 255, 0.4); }
+
+        .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 2rem; }
+        .filter-btn {
+            padding: 10px 20px; background: rgba(255,255,255,0.05); border: 1px solid #333; color: #aaa;
+            border-radius: 25px; cursor: pointer; font-size: 0.85rem; text-transform: uppercase;
+            transition: var(--transition); font-weight: 600;
+        }
+        .filter-btn:hover { border-color: var(--secondary-neon); color: white; }
+        .filter-btn.active { border-color: var(--primary-neon); color: white; background: rgba(0, 242, 255, 0.15); box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); }
+
+        .tools-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px; padding: 0 1.5rem 5rem; max-width: 1400px; margin: 0 auto;
+        }
+
+        .tool-card {
+            background: var(--card-bg); border: 1px solid rgba(255,255,255,0.05); border-radius: 20px;
+            padding: 2rem; transition: var(--transition); backdrop-filter: blur(12px);
+            display: flex; flex-direction: column; justify-content: space-between; min-height: 420px;
+            position: relative; overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(0, 242, 255, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        .tool-card:hover { 
+            transform: translateY(-12px) scale(1.02); 
+            border-color: var(--primary-neon);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .card-top i { font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--primary-neon); transition: var(--transition); }
+        .tool-card:hover .card-top i { transform: rotate(10deg) scale(1.1); filter: drop-shadow(0 0 8px var(--primary-neon)); }
+        .tool-card h3 { margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.5px; }
+        
+        .calc-form { display: flex; flex-direction: column; gap: 12px; margin-bottom: 10px; }
+        label { font-size: 0.75rem; color: #888; text-transform: uppercase; font-weight: bold; }
+        input { 
+            background: rgba(0,0,0,0.4); border: 1px solid #444; padding: 12px; color: white; 
+            border-radius: 8px; outline: none; transition: 0.3s; font-size: 1rem;
+        }
+        input:focus { 
+            border-color: var(--primary-neon); 
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); 
+            background: rgba(0,0,0,0.6);
+        }
+
+        .neon-btn {
+            margin-top: 20px; padding: 14px; background: transparent; border: 2px solid var(--primary-neon);
+            color: var(--primary-neon); cursor: pointer; border-radius: 10px; font-weight: 800; width: 100%;
+            text-transform: uppercase; letter-spacing: 1px; transition: var(--transition);
+        }
+        .neon-btn:hover { background: var(--primary-neon); color: #000; box-shadow: 0 0 25px var(--primary-neon); }
+        .neon-btn:active { transform: scale(0.95); }
+
+        .result {
+            margin-top: 20px; padding: 15px; background: rgba(0, 242, 255, 0.1);
+            border-left: 5px solid var(--primary-neon); border-radius: 5px;
+            font-weight: 800; font-size: 1rem; color: var(--primary-neon);
+            animation: resultEntry 0.5s ease-out;
+        }
+        @keyframes resultEntry { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+        .skeleton {
+            background: linear-gradient(90deg, #1a1b26 25%, #2a2b36 50%, #1a1b26 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: 20px; height: 420px;
+        }
+        @keyframes skeleton-loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    </style>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <header>
+        <div class="logo"><i class="fas fa-bolt"></i> UJJWAL HANSDA OFFICIAL</div>
+        <div class="typing-container">
+            <span id="typing-text"></span><span class="cursor"></span>
+        </div>
+        
+        <div class="lang-container">
+            <select id="langSelect" class="lang-selector">
+                <option value="hi-IN">हिन्दी (Hindi Assistant)</option>
+                <option value="en-US">English Assistant</option>
+            </select>
+        </div>
+    </header>
+
+    <section class="controls">
+        <input type="text" class="search-box" id="toolSearch" placeholder="Search 50+ tools (e.g. Motor, Voltage, Solar)...">
+        <div class="filters" id="filterContainer">
+            <button class="filter-btn active" data-cat="all">All Tools</button>
+            <button class="filter-btn" data-cat="basic">Basic</button>
+            <button class="filter-btn" data-cat="3phase">3-Phase</button>
+            <button class="filter-btn" data-cat="motor">Motor</button>
+            <button class="filter-btn" data-cat="transformer">Trans.</button>
+            <button class="filter-btn" data-cat="cable">Cable</button>
+            <button class="filter-btn" data-cat="system">Solar/System</button>
+        </div>
+    </section>
+
+    <main class="tools-grid" id="toolsContainer"></main>
+
+    <script>
+        // Data Preservation: All 52+ tools exactly as provided
+        const tools = [
+            { id: 'ohm-v', cat: 'basic', name: 'Voltage (Calculate)', icon: 'fa-bolt', inputs: ['Current (I)', 'Resist (R)'], unit: 'Volts', formula: (i, r) => i * r },
+            { id: 'ohm-i', cat: 'basic', name: 'Current (Calculate)', icon: 'fa-arrow-right', inputs: ['Volt (V)', 'Resist (R)'], unit: 'Amps', formula: (v, r) => v / r },
+            { id: 'ohm-r', cat: 'basic', name: 'Resistance (Calculate)', icon: 'fa-ruler', inputs: ['Volt (V)', 'Current (I)'], unit: 'Ohms', formula: (v, i) => v / i },
+            { id: 'pwr-dc', cat: 'basic', name: 'DC Power', icon: 'fa-plug', inputs: ['Volt (V)', 'Current (I)'], unit: 'Watts', formula: (v, i) => v * i },
+            { id: 'kwh-c', cat: 'basic', name: 'Energy Consumption', icon: 'fa-car-battery', inputs: ['Watts', 'Hours'], unit: 'kWh', formula: (w, h) => (w * h) / 1000 },
+            { id: 'va-w', cat: 'basic', name: 'VA to Watts', icon: 'fa-bolt-lightning', inputs: ['VA', 'PF'], unit: 'Watts', formula: (va, pf) => va * pf },
+            { id: 'w-va', cat: 'basic', name: 'Watts to VA', icon: 'fa-shuffle', inputs: ['Watts', 'PF'], unit: 'VA', formula: (w, pf) => w / pf },
+            { id: 'hp-w', cat: 'basic', name: 'HP to Watts', icon: 'fa-gears', inputs: ['HP'], unit: 'Watts', formula: (hp) => hp * 746 },
+            { id: 'w-hp', cat: 'basic', name: 'Watts to HP', icon: 'fa-gauge', inputs: ['Watts'], unit: 'HP', formula: (w) => w / 746 },
+            { id: 'res-ser', cat: 'basic', name: 'Series Resist.', icon: 'fa-link', inputs: ['R1', 'R2', 'R3'], unit: 'Ohms', formula: (r1, r2, r3) => r1 + r2 + r3 },
+            { id: '3p-w', cat: '3phase', name: '3Φ Power (kW)', icon: 'fa-triangle-exclamation', inputs: ['V(L-L)', 'I', 'PF'], unit: 'kW', formula: (v, i, pf) => (1.732 * v * i * pf) / 1000 },
+            { id: '3p-i', cat: '3phase', name: '3Φ Current', icon: 'fa-shuffle', inputs: ['kW', 'Volt', 'PF'], unit: 'Amps', formula: (kw, v, pf) => (kw * 1000) / (1.732 * v * pf) },
+            { id: '3p-kva', cat: '3phase', name: '3Φ kVA', icon: 'fa-server', inputs: ['V(L-L)', 'I'], unit: 'kVA', formula: (v, i) => (1.732 * v * i) / 1000 },
+            { id: 'v-ln-lp', cat: '3phase', name: 'Line to Phase V', icon: 'fa-diagram-project', inputs: ['Line Voltage'], unit: 'Volts', formula: (vl) => vl / 1.732 },
+            { id: 'v-lp-ln', cat: '3phase', name: 'Phase to Line V', icon: 'fa-diagram-project', inputs: ['Phase Voltage'], unit: 'Volts', formula: (vp) => vp * 1.732 },
+            { id: '3p-am', cat: '3phase', name: 'Apparent Power S', icon: 'fa-bolt', inputs: ['V', 'I'], unit: 'VA', formula: (v, i) => 1.732 * v * i },
+            { id: '3p-re', cat: '3phase', name: 'Reactive Power Q', icon: 'fa-cloud-bolt', inputs: ['V', 'I', 'sinΦ'], unit: 'VAR', formula: (v, i, s) => 1.732 * v * i * s },
+            { id: 'neut-c', cat: '3phase', name: 'Neutral Current', icon: 'fa-circle-nodes', inputs: ['Ia', 'Ib', 'Ic'], unit: 'Amps', formula: (a, b, c) => Math.sqrt(a*a + b*b + c*c - (a*b + b*c + c*a)) },
+            { id: 'kw-kva-3', cat: '3phase', name: 'kW to kVA (3Φ)', icon: 'fa-right-left', inputs: ['kW', 'PF'], unit: 'kVA', formula: (kw, pf) => kw / pf },
+            { id: 'kva-kw-3', cat: '3phase', name: 'kVA to kW (3Φ)', icon: 'fa-right-left', inputs: ['kVA', 'PF'], unit: 'kW', formula: (kva, pf) => kva * pf },
+            { id: 'm-eff', cat: 'motor', name: 'Motor Eff.', icon: 'fa-percent', inputs: ['P-Out', 'P-In'], unit: 'Percent', formula: (o, i) => (o / i) * 100 },
+            { id: 'm-rpm', cat: 'motor', name: 'Sync Speed', icon: 'fa-rotate', inputs: ['Freq', 'Poles'], unit: 'RPM', formula: (f, p) => (120 * f) / p },
+            { id: 'm-slip', cat: 'motor', name: 'Motor Slip', icon: 'fa-gauge-high', inputs: ['Sync', 'Actual'], unit: 'Percent', formula: (s, a) => ((s - a) / s) * 100 },
+            { id: 'm-trq', cat: 'motor', name: 'Torque', icon: 'fa-mechanical-arm', inputs: ['HP', 'RPM'], unit: 'Nm', formula: (hp, r) => (hp * 7127) / r },
+            { id: 'm-pole', cat: 'motor', name: 'Find Poles', icon: 'fa-list-ol', inputs: ['Freq', 'RPM'], unit: 'Poles', formula: (f, r) => Math.round((120 * f) / r) },
+            { id: 'm-fla-1', cat: 'motor', name: '1Φ Motor FLA', icon: 'fa-bolt', inputs: ['HP', 'V', 'Eff', 'PF'], unit: 'Amps', formula: (hp, v, e, pf) => (hp * 746) / (v * (e/100) * pf) },
+            { id: 'm-fla-3', cat: 'motor', name: '3Φ Motor FLA', icon: 'fa-bolt', inputs: ['HP', 'V', 'Eff', 'PF'], unit: 'Amps', formula: (hp, v, e, pf) => (hp * 746) / (1.732 * v * (e/100) * pf) },
+            { id: 'm-kvar', cat: 'motor', name: 'Required kVAR', icon: 'fa-wand-magic', inputs: ['kW', 'Old PF', 'New PF'], unit: 'kVAR', formula: (kw, o, n) => kw * (Math.tan(Math.acos(o)) - Math.tan(Math.acos(n))) },
+            { id: 'm-cap', cat: 'motor', name: 'Capacitor Size', icon: 'fa-box', inputs: ['kVAR', 'V', 'Freq'], unit: 'µF', formula: (k, v, f) => (k * Math.pow(10, 9)) / (2 * Math.PI * f * v * v) },
+            { id: 'm-run-t', cat: 'motor', name: 'Running Time', icon: 'fa-clock', inputs: ['Load W', 'Energy Wh'], unit: 'Hours', formula: (l, e) => e / l },
+            { id: 'tr-kva', cat: 'transformer', name: 'Trans. kVA', icon: 'fa-box-archive', inputs: ['V', 'I'], unit: 'kVA', formula: (v, i) => (v * i) / 1000 },
+            { id: 'tr-i-p', cat: 'transformer', name: 'Primary I', icon: 'fa-arrow-down', inputs: ['kVA', 'V-Pri'], unit: 'Amps', formula: (k, v) => (k * 1000) / v },
+            { id: 'tr-i-s', cat: 'transformer', name: 'Secondary I', icon: 'fa-arrow-up', inputs: ['kVA', 'V-Sec'], unit: 'Amps', formula: (k, v) => (k * 1000) / v },
+            { id: 'tr-rat', cat: 'transformer', name: 'Turns Ratio', icon: 'fa-repeat', inputs: ['V-Pri', 'V-Sec'], unit: 'Ratio', formula: (p, s) => p / s },
+            { id: 'tr-v-sec', cat: 'transformer', name: 'Find Sec. V', icon: 'fa-bolt', inputs: ['V-Pri', 'N-Pri', 'N-Sec'], unit: 'Volts', formula: (vp, np, ns) => (vp * ns) / np },
+            { id: 'tr-imp', cat: 'transformer', name: 'Impedance %', icon: 'fa-percent', inputs: ['V-Short', 'V-Rated'], unit: 'Percent', formula: (vs, vr) => (vs / vr) * 100 },
+            { id: 'tr-loss', cat: 'transformer', name: 'Core Loss Est.', icon: 'fa-droplet-slash', inputs: ['Watts'], unit: 'Watts', formula: (w) => w * 0.02 },
+            { id: 'tr-cool', cat: 'transformer', name: 'Cooling Req', icon: 'fa-fan', inputs: ['Losses W'], unit: 'CFM', formula: (l) => l * 3.16 },
+            { id: 'c-vd-1', cat: 'cable', name: '1Φ Volt Drop', icon: 'fa-arrow-trend-down', inputs: ['I', 'Res/m', 'Len'], unit: 'Volts', formula: (i, r, l) => 2 * i * r * l },
+            { id: 'c-vd-3', cat: 'cable', name: '3Φ Volt Drop', icon: 'fa-arrow-trend-down', inputs: ['I', 'Res/m', 'Len'], unit: 'Volts', formula: (i, r, l) => 1.732 * i * r * l },
+            { id: 'c-size-e', cat: 'cable', name: 'Est. mm²', icon: 'fa-maximize', inputs: ['Amps'], unit: 'mm²', formula: (a) => a / 4 },
+            { id: 'c-res-l', cat: 'cable', name: 'Wire Resist', icon: 'fa-dna', inputs: ['Len (m)', 'mm²'], unit: 'Ohms', formula: (l, a) => (0.0172 * l) / a },
+            { id: 'c-awg-m', cat: 'cable', name: 'AWG to mm', icon: 'fa-circle-dot', inputs: ['AWG'], unit: 'mm', formula: (n) => 0.127 * Math.pow(92, (36 - n) / 39) },
+            { id: 'c-weight', cat: 'cable', name: 'Cu Weight', icon: 'fa-weight-hanging', inputs: ['mm²', 'Len (m)'], unit: 'kg', formula: (a, l) => (a * l * 8.9) / 1000 },
+            { id: 'c-earth', cat: 'cable', name: 'Earth Wire', icon: 'fa-mountain', inputs: ['I-Fault', 'Time'], unit: 'mm²', formula: (i, t) => (i * Math.sqrt(t)) / 143 },
+            { id: 's-panel', cat: 'system', name: 'Solar Panels', icon: 'fa-solar-panel', inputs: ['Daily kWh', 'Sun Hr'], unit: 'kW', formula: (k, s) => (k / s) * 1.3 },
+            { id: 's-batt', cat: 'system', name: 'Battery AH', icon: 'fa-battery-three-quarters', inputs: ['Wh Req', 'V'], unit: 'AH', formula: (w, v) => (w / v) * 1.2 },
+            { id: 's-inv', cat: 'system', name: 'Inverter VA', icon: 'fa-charging-station', inputs: ['Total W'], unit: 'VA', formula: (w) => w / 0.8 },
+            { id: 's-bill', cat: 'system', name: 'Monthly Bill', icon: 'fa-file-invoice', inputs: ['Daily kWh', 'Rate'], unit: 'Money', formula: (k, r) => k * 30 * r },
+            { id: 's-ups', cat: 'system', name: 'UPS Backup', icon: 'fa-clock', inputs: ['AH', 'V', 'Load'], unit: 'Minutes', formula: (a, v, l) => (a * v * 60) / l },
+            { id: 's-gen', cat: 'system', name: 'Gen Set Size', icon: 'fa-industry', inputs: ['kW Load'], unit: 'kVA', formula: (k) => k * 1.25 / 0.8 },
+            { id: 's-ac-size', cat: 'system', name: 'AC Ton to W', icon: 'fa-snowflake', inputs: ['Tons'], unit: 'Watts', formula: (t) => t * 3517 }
+        ];
+
+        // Voice Configuration for Hindi and English
+        const voiceConfigs = {
+            'hi-IN': { 
+                prefix: "परिणाम है", 
+                suffix: "", 
+                error: "कृपया सही डेटा भरें",
+                lang: 'hi-IN'
+            },
+            'en-US': { 
+                prefix: "The result is", 
+                suffix: "", 
+                error: "Please enter valid data",
+                lang: 'en-US'
+            }
+        };
+
+        const container = document.getElementById('toolsContainer');
+        const langSelect = document.getElementById('langSelect');
+
+        // Typing Effect Logic
+        const text = "All-in-One Electrical Engineering Toolkit (50+ Professional Tools)";
+        let index = 0;
+        function typeEffect() {
+            if (index < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeEffect, 40);
+            }
+        }
+
+        // Improved Assistant Voice with Gender/Tone focus
+        function speakResult(text) {
+            const utter = new SpeechSynthesisUtterance(text);
+            const selectedLang = langSelect.value;
+            const config = voiceConfigs[selectedLang];
+            
+            utter.lang = config.lang;
+            utter.pitch = 1.2; // Slightly higher for friendly female tone
+            utter.rate = 0.9;  // Slightly slower for clarity
+            
+            // Try to find a female voice specifically
+            const voices = window.speechSynthesis.getVoices();
+            const femaleVoice = voices.find(v => v.name.includes('Female') || v.name.includes('Google हिन्दी') || v.name.includes('Microsoft Kalpana'));
+            if (femaleVoice) utter.voice = femaleVoice;
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        function playWelcome() {
+            const msg = "Welcome to Ujjwal Hansda Official Professional Toolkit. How can I help you today?";
+            const utter = new SpeechSynthesisUtterance(msg);
+            utter.pitch = 1.1;
+            utter.rate = 0.95;
+            window.speechSynthesis.speak(utter);
+        }
+
+        // Audio initialization
+        window.addEventListener('load', () => {
+            document.body.addEventListener('click', () => {
+                if(index === 0) {
+                    playWelcome();
+                    typeEffect();
+                }
+            }, { once: true });
+            render(true);
+        });
+
+        // Scroll Progress
+        window.onscroll = () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        };
+
+        // Calculation Logic with Voice Enhancement
+        window.calculate = (id, btn) => {
+            const tool = tools.find(t => t.id === id);
+            const card = btn.closest('.tool-card');
+            const inputs = Array.from(card.querySelectorAll('input'));
+            const vals = inputs.map(i => parseFloat(i.value));
+            const resDiv = card.querySelector('.result');
+            const conf = voiceConfigs[langSelect.value];
+
+            if (vals.some(isNaN)) {
+                resDiv.innerText = "Error: Invalid Input";
+                speakResult(conf.error);
+                return;
+            }
+
+            const result = tool.formula(...vals).toFixed(2);
+            const unitLabel = tool.unit;
+            
+            // UI Update
+            resDiv.innerText = `Result: ${result} ${unitLabel}`;
+            
+            // Voice Output - Natural Hindi/English mixing for units
+            const speechText = `${conf.prefix} ${result} ${unitLabel} ${conf.suffix}`;
+            speakResult(speechText);
+        };
+
+        // Render logic (Preserved and enhanced)
+        function render(isInitial = false, filter = 'all', search = '') {
+            container.innerHTML = '';
+            
+            if (isInitial) {
+                for (let i = 0; i < 6; i++) {
+                    const skel = document.createElement('div');
+                    skel.className = 'skeleton';
+                    container.appendChild(skel);
+                }
+                setTimeout(() => render(false, filter, search), 800);
+                return;
+            }
+
+            const filtered = tools.filter(t => (filter === 'all' || t.cat === filter) && t.name.toLowerCase().includes(search.toLowerCase()));
+            
+            filtered.forEach(tool => {
+                const div = document.createElement('div');
+                div.className = 'tool-card';
+                const inputs = tool.inputs.map(inpt => `
+                    <div class="calc-form">
+                        <label>${inpt}</label>
+                        <input type="number" step="any" placeholder="Enter ${inpt.split(' ')[0]}">
+                    </div>`).join('');
+                
+                div.innerHTML = `
+                    <div class="card-top">
+                        <i class="fas ${tool.icon}"></i>
+                        <h3>${tool.name}</h3>
+                        ${inputs}
+                    </div>
+                    <div class="card-bottom">
+                        <button class="neon-btn" onclick="calculate('${tool.id}', this)">Calculate</button>
+                        <div class="result">Result: --</div>
+                    </div>`;
+                container.appendChild(div);
+            });
+        }
+
+        // Event Listeners
+        document.getElementById('toolSearch').addEventListener('input', e => render(false, document.querySelector('.filter-btn.active').dataset.cat, e.target.value));
+        document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            b.classList.add('active');
+            render(false, b.dataset.cat);
+        }));
+
+        // Particle Background Logic (Enhanced)
+        const cvs = document.getElementById('bg-canvas');
+        const ctx = cvs.getContext('2d');
+        function resize() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        let pts = Array.from({length: 60}, () => ({ 
+            x: Math.random()*cvs.width, 
+            y: Math.random()*cvs.height, 
+            s: Math.random()*2 + 0.5,
+            o: Math.random() 
+        }));
+
+        function anim() {
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            pts.forEach(p => {
+                ctx.beginPath();
+                const grad = ctx.createLinearGradient(p.x, p.y, p.x, p.y + 30);
+                grad.addColorStop(0, `rgba(0, 242, 255, ${p.o})`);
+                grad.addColorStop(1, 'transparent');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p.x, p.y + 30);
+                ctx.stroke();
+                p.y += p.s;
+                if(p.y > cvs.height) { p.y = -30; p.x = Math.random()*cvs.width; }
+            });
+            requestAnimationFrame(anim);
+        }
+        anim();
+    </script>
+</body>
+</html>
